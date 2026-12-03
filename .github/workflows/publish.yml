@@ -16,6 +16,7 @@ permissions:
   contents: read
 
 jobs:
+  # Stays on hosted runners: npm trusted publishing (OIDC) refuses self-hosted runners.
   pypi:
     runs-on: ubuntu-latest
     environment: pypi

@@ -17,7 +17,10 @@ permissions:
 jobs:
   build:
     name: ${{ matrix.lang }}
-    runs-on: ubuntu-latest
+    # Fork PRs run their own code, so they stay off our runners.
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+          && 'self-hosted' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -65,6 +68,11 @@ jobs:
         working-directory: build/csharp
         run: dotnet pack src/Dockflow.Sdk/Dockflow.Sdk.csproj -c Release -o dist
 
+      # The self-hosted runner image carries no Maven; hosted images do.
+      - if: matrix.lang == 'java'
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: '3.9.11'
       - if: matrix.lang == 'java'
         working-directory: build/java
         run: mvn -B -q -DskipTests package
