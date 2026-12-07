@@ -2,7 +2,8 @@
     "openapi": "3.1.2",
     "info": {
         "title": "Dockflow v3 API",
-        "version": "3.0.0"
+        "version": "3.0.0",
+        "description": "Send tradeflows (shipments) and their documents to Dockflow, and read back the container events, locations, vessels and transport plan Dockflow resolves for them from carrier, terminal and AIS data.\n\nAuthenticate with an API key as a bearer token. Create keys in the API Console at https://console.dockflow.com (API Keys), per environment (Production or UAT) and per scope: `downstream`, `upstream` or `widget`. Instead of polling, the upstream feed can also be pushed to an HTTPS endpoint: see Webhooks in the API Console.\n\nDocumentation: https://docs.dockflow.com/api-reference/. Developer docs as one file: https://docs.dockflow.com/llms-full.txt. MCP server for AI assistants: https://mcp.dockflow.com/mcp. Status: https://status.dockflow.com/."
     },
     "servers": [
         {
@@ -12,6 +13,24 @@
         {
             "url": "https://uat.dockflow.com",
             "description": "UAT"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Documents",
+            "description": "Upload, list, update and delete the documents attached to a tradeflow (bills of lading, invoices, packing lists, certificates). Needs the `downstream` scope."
+        },
+        {
+            "name": "Tradeflows",
+            "description": "Create, update and delete tradeflows: a shipment with its containers, bill of lading, booking, carrier and parties. Dockflow then tracks it. Needs the `downstream` scope."
+        },
+        {
+            "name": "Upstream",
+            "description": "Poll the tracking data Dockflow resolved for your tradeflows: milestone events, locations, containers, shipment details and vessels, changed since a timestamp and paged with a cursor. No request rate limit. Needs the `upstream` scope."
+        },
+        {
+            "name": "Widget",
+            "description": "Search one shipment by container, bill of lading or booking number for the embeddable tracking widget. Needs the `widget` scope, which a key cannot combine with other scopes."
         }
     ],
     "security": [
@@ -25,7 +44,7 @@
                 "operationId": "documents-types",
                 "summary": "List document types",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "responses": {
                     "200": {
@@ -61,7 +80,7 @@
                 "operationId": "v3-document-post",
                 "summary": "Upload a document to a tradeflow",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "requestBody": {
                     "required": true,
@@ -169,7 +188,7 @@
                 "operationId": "v3-document-upload-url",
                 "summary": "Get a link to upload a document's file to",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "requestBody": {
                     "required": true,
@@ -235,7 +254,7 @@
                 "operationId": "v3-document-get",
                 "summary": "List the documents of a tradeflow",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "parameters": [
                     {
@@ -362,7 +381,7 @@
                 "operationId": "v3-document-delete",
                 "summary": "Delete a document",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "parameters": [
                     {
@@ -406,7 +425,7 @@
                 "operationId": "v3-document-patch",
                 "summary": "Update a document",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "parameters": [
                     {
@@ -555,7 +574,7 @@
                 "operationId": "v3-document-download-url",
                 "summary": "Get a short-lived link to a document's file",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "parameters": [
                     {
@@ -639,7 +658,7 @@
                 "operationId": "v3-document-content",
                 "summary": "Get a document's file, base64-encoded",
                 "tags": [
-                    "V3Document"
+                    "Documents"
                 ],
                 "parameters": [
                     {
@@ -726,7 +745,7 @@
                 "operationId": "v3Downstream.post",
                 "summary": "Upsert tradeflows",
                 "tags": [
-                    "V3Downstream"
+                    "Tradeflows"
                 ],
                 "requestBody": {
                     "required": true,
@@ -818,7 +837,7 @@
                 "operationId": "v3Downstream.delete",
                 "summary": "Delete a tradeflow",
                 "tags": [
-                    "V3Downstream"
+                    "Tradeflows"
                 ],
                 "parameters": [
                     {
@@ -901,7 +920,7 @@
                 "operationId": "v3Upstream.get",
                 "summary": "Poll upstream events",
                 "tags": [
-                    "V3Upstream"
+                    "Upstream"
                 ],
                 "parameters": [
                     {
@@ -1067,7 +1086,7 @@
                 "description": "Matches a container number, booking or bill of lading within the token's entity and\nreturns the best match.",
                 "summary": "Search a shipment for the embeddable tracking widget",
                 "tags": [
-                    "WidgetSearch"
+                    "Widget"
                 ],
                 "parameters": [
                     {
