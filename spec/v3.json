@@ -1669,6 +1669,26 @@
                             }
                         }
                     },
+                    "custom_properties": {
+                        "type": "array",
+                        "description": "Custom properties on the tradeflow, sorted by key. Downstream takes them as custom_references, an object keyed by the property reference.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string",
+                                    "description": "Internal identifier of the property mapping. Not the reference used in downstream requests."
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "value": {
+                                    "type": "string",
+                                    "description": "Always a string."
+                                }
+                            }
+                        }
+                    },
                     "locations": {
                         "type": "array",
                         "items": {
@@ -1678,7 +1698,518 @@
                     "containers": {
                         "type": "array",
                         "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                                "expected_discharge_event_date": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "format": "date-time",
+                                    "description": "Estimated discharge; null once there is no estimate."
+                                },
+                                "expected_discharge_event_date_extended": {
+                                    "type": [
+                                        "object",
+                                        "null"
+                                    ],
+                                    "description": "The date with its timezone context; null when the date is null.",
+                                    "properties": {
+                                        "event_date_zulu": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "event_date_precision": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "date when the source gave a day without a time."
+                                        },
+                                        "event_date_local_date": {
+                                            "type": "string",
+                                            "format": "date"
+                                        },
+                                        "event_date_local": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "timezone_geo": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "timezone_utc_offset_minutes": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ]
+                                        },
+                                        "timezone_abbreviation": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "goods": {
+                                    "type": [
+                                        "object",
+                                        "null"
+                                    ],
+                                    "description": "Declared cargo; null when no source reported it.",
+                                    "properties": {
+                                        "items": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "commodity_code": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "commodity_description": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "gross_weight_kg": {
+                                                        "type": [
+                                                            "number",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "package_count": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "package_type_code": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "temperature_min_c": {
+                                                        "type": [
+                                                            "number",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "temperature_max_c": {
+                                                        "type": [
+                                                            "number",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "item_count": {
+                                            "type": "integer"
+                                        },
+                                        "commodity_codes": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "commodity_descriptions": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "gross_weight_kg_total": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "package_count_total": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "tare_kg": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "total_kg": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "consignment": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "event_date": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "source": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "involved_parties": {
+                                    "type": [
+                                        "object",
+                                        "null"
+                                    ],
+                                    "description": "Parties named for the container; null when no source reported them. A role is null when no source named it.",
+                                    "properties": {
+                                        "event_date": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "source": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "nominated_inland_operator": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "short_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "identifiers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "eori": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ean": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "coc": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "scac": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "event_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        "cargo_director": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "short_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "identifiers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "eori": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ean": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "coc": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "scac": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "event_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        "release_to_party": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "short_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "identifiers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "eori": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ean": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "coc": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "scac": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "event_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        "handling_agent": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "short_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "identifiers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "eori": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ean": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "coc": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "scac": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "event_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        "deep_sea_carrier": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "short_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "identifiers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "eori": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ean": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "coc": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "scac": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "event_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "created_at": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "format": "date-time"
+                                },
+                                "custom_properties": {
+                                    "type": "array",
+                                    "description": "Tradeflow and container custom properties, sorted by key; the container value wins on the same key. Downstream takes container properties as an object keyed by the property reference.",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "key": {
+                                                "type": "string",
+                                                "description": "Internal identifier of the property mapping. Not the reference used in downstream requests."
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "value": {
+                                                "type": "string",
+                                                "description": "Always a string."
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     },
                     "vessels": {
@@ -1688,7 +2219,76 @@
                         }
                     },
                     "shipment": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                            "port_of_discharge_terminal": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "reference": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "vessel_departure_at_pod_event_date": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "vessel_departure_at_pod_event_date_extended": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "description": "The date with its timezone context; null when the date is null.",
+                                "properties": {
+                                    "event_date_zulu": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "event_date_precision": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "description": "date when the source gave a day without a time."
+                                    },
+                                    "event_date_local_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "event_date_local": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "timezone_geo": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "timezone_utc_offset_minutes": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ]
+                                    },
+                                    "timezone_abbreviation": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
                     },
                     "events": {
                         "type": "array",
