@@ -103,6 +103,12 @@
                                         "id": {
                                             "type": "integer"
                                         },
+                                        "document_reference": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "tradeflow_reference": {
                                             "type": [
                                                 "string",
@@ -136,6 +142,7 @@
                                     },
                                     "required": [
                                         "id",
+                                        "document_reference",
                                         "tradeflow_reference",
                                         "document_type",
                                         "filename",
@@ -158,6 +165,17 @@
                             }
                         }
                     },
+                    "409": {
+                        "description": "You already have a document with this document_reference.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "You already have a document with this document_reference."
+                                }
+                            }
+                        }
+                    },
                     "400": {
                         "description": "",
                         "content": {
@@ -166,6 +184,10 @@
                                     "anyOf": [
                                         {
                                             "type": "string"
+                                        },
+                                        {
+                                            "type": "string",
+                                            "const": "document_reference must be 1 to 255 characters, not only digits, without a slash or surrounding whitespace, and not \".\" or \"..\"."
                                         },
                                         {
                                             "type": "string",
@@ -228,6 +250,17 @@
                             }
                         }
                     },
+                    "409": {
+                        "description": "You already have a document with this document_reference.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "You already have a document with this document_reference."
+                                }
+                            }
+                        }
+                    },
                     "400": {
                         "description": "The body is not a JSON object, or a field is missing or invalid.",
                         "content": {
@@ -236,6 +269,10 @@
                                     "anyOf": [
                                         {
                                             "type": "string"
+                                        },
+                                        {
+                                            "type": "string",
+                                            "const": "document_reference must be 1 to 255 characters, not only digits, without a slash or surrounding whitespace, and not \".\" or \"..\"."
                                         },
                                         {
                                             "type": "string",
@@ -281,6 +318,9 @@
                                                 "properties": {
                                                     "id": {
                                                         "type": "integer"
+                                                    },
+                                                    "document_reference": {
+                                                        "type": "string"
                                                     },
                                                     "name": {
                                                         "type": "string"
@@ -336,6 +376,7 @@
                                                 },
                                                 "required": [
                                                     "id",
+                                                    "document_reference",
                                                     "name",
                                                     "filetype",
                                                     "input_name",
@@ -409,7 +450,7 @@
                         "description": "The document was deleted."
                     },
                     "404": {
-                        "description": "No document with this id is visible to the token's entity.",
+                        "description": "You have no document with this document_reference.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -459,6 +500,17 @@
                             }
                         }
                     },
+                    "409": {
+                        "description": "You already have another document with this document_reference.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "You already have a document with this document_reference."
+                                }
+                            }
+                        }
+                    },
                     "200": {
                         "description": "The updated document.",
                         "content": {
@@ -468,6 +520,9 @@
                                     "properties": {
                                         "id": {
                                             "type": "integer"
+                                        },
+                                        "document_reference": {
+                                            "type": "string"
                                         },
                                         "name": {
                                             "type": "string"
@@ -523,6 +578,7 @@
                                     },
                                     "required": [
                                         "id",
+                                        "document_reference",
                                         "name",
                                         "filetype",
                                         "input_name",
@@ -536,12 +592,27 @@
                             }
                         }
                     },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "Document not found."
+                                }
+                            }
+                        }
+                    },
                     "400": {
                         "description": "",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "const": "document_reference must be 1 to 255 characters, not only digits, without a slash or surrounding whitespace, and not \".\" or \"..\"."
+                                        },
                                         {
                                             "type": "string",
                                             "const": "Content was not a valid JSON object."
@@ -551,17 +622,6 @@
                                             "const": "Content was not a valid JSON string."
                                         }
                                     ]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "No document with this id is visible to the token's entity.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "string",
-                                    "const": "Document not found."
                                 }
                             }
                         }
@@ -597,6 +657,9 @@
                                         "id": {
                                             "type": "integer"
                                         },
+                                        "document_reference": {
+                                            "type": "string"
+                                        },
                                         "filename": {
                                             "type": "string"
                                         },
@@ -609,6 +672,7 @@
                                     },
                                     "required": [
                                         "id",
+                                        "document_reference",
                                         "filename",
                                         "download_url",
                                         "expires_at"
@@ -640,7 +704,7 @@
                         }
                     },
                     "404": {
-                        "description": "No document with this id is visible to the token's entity.",
+                        "description": "You have no document with this document_reference.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -681,6 +745,9 @@
                                         "id": {
                                             "type": "integer"
                                         },
+                                        "document_reference": {
+                                            "type": "string"
+                                        },
                                         "filename": {
                                             "type": "string"
                                         },
@@ -705,6 +772,7 @@
                                     },
                                     "required": [
                                         "id",
+                                        "document_reference",
                                         "filename",
                                         "document_filename",
                                         "document_extension",
@@ -727,7 +795,7 @@
                         }
                     },
                     "404": {
-                        "description": "No document with this id is visible to the token's entity.",
+                        "description": "You have no document with this document_reference.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1132,6 +1200,13 @@
                 "type": "object",
                 "description": "Only the fields sent are changed.",
                 "properties": {
+                    "document_reference": {
+                        "type": "string",
+                        "description": "Changes your document_reference for this document. Other accounts keep their own.",
+                        "pattern": "^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^/]+$",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
                     "document_filename": {
                         "type": "string"
                     },
@@ -1149,6 +1224,13 @@
             "DocumentUpload": {
                 "type": "object",
                 "properties": {
+                    "document_reference": {
+                        "type": "string",
+                        "description": "Your own reference for this document, unique within your account and visible only to you. Not only digits. Omitted: the document id. Every documents endpoint finds a document by it.",
+                        "pattern": "^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^/]+$",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
                     "tradeflow_reference": {
                         "type": "string",
                         "description": "The tradeflow to attach the document to.",
@@ -1202,6 +1284,13 @@
             "DocumentUploadUrlRequest": {
                 "type": "object",
                 "properties": {
+                    "document_reference": {
+                        "type": "string",
+                        "description": "Your own reference for this document, unique within your account and visible only to you. Not only digits. Omitted: the document id. Every documents endpoint finds a document by it.",
+                        "pattern": "^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^/]+$",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
                     "tradeflow_reference": {
                         "type": "string",
                         "description": "The tradeflow to attach the document to.",
