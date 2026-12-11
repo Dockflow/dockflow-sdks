@@ -2271,6 +2271,59 @@
                                         }
                                     }
                                 },
+                                "export_mrn": {
+                                    "type": [
+                                        "object",
+                                        "null"
+                                    ],
+                                    "description": "Export declaration customs linked to the container, as the port's customs portal last reported it (today the Port of Antwerp-Bruges e-Balie, for exports loading at Antwerp or Zeebrugge); null when no declaration is linked.",
+                                    "properties": {
+                                        "mrn": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "Movement Reference Number of the export declaration."
+                                        },
+                                        "registered_on": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "format": "date",
+                                            "description": "Date customs registered the declaration."
+                                        },
+                                        "document_status": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "Status of the declaration as the port reports it, e.g. ACTIVE."
+                                        },
+                                        "exit_confirmed": {
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ],
+                                            "description": "Whether customs confirmed the goods left the EU."
+                                        },
+                                        "cancelled": {
+                                            "type": "boolean",
+                                            "description": "True when the declaration was withdrawn; mrn then names the withdrawn declaration."
+                                        },
+                                        "event_date": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "description": "When Dockflow learned this state of the declaration."
+                                        },
+                                        "source": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    }
+                                },
                                 "created_at": {
                                     "type": [
                                         "string",
