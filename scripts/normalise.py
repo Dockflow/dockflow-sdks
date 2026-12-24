@@ -1,4 +1,4 @@
-"""Prepare the v3 spec for the generators: list-form unions and public SDK names.
+"""Prepare the v3 spec for the generators: list-form unions, public SDK names, no webhooks.
 
 Narrows the two 'X or list of X' unions to their canonical list form.
 
@@ -77,6 +77,9 @@ for path, item in spec["paths"].items():
         op["operationId"], op["tags"] = name, [tag]
 spec["tags"] = [{"name": t} for t in sorted({op["tags"][0] for item in spec["paths"].values()
                                               for op in item.values() if isinstance(op, dict) and "tags" in op})]
+
+# Webhooks describe requests Dockflow sends to the customer, so a client library has no call to make for them.
+spec.pop("webhooks", None)
 
 spec["info"]["description"] = "Client for the Dockflow API v3: upstream events, tradeflows, documents and the widget."
 
