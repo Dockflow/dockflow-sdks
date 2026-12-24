@@ -68,7 +68,17 @@
                                             "description"
                                         ]
                                     }
-                                }
+                                },
+                                "example": [
+                                    {
+                                        "type": "BL",
+                                        "description": "Bill of lading"
+                                    },
+                                    {
+                                        "type": "INV",
+                                        "description": "Commercial invoice"
+                                    }
+                                ]
                             }
                         }
                     }
@@ -78,6 +88,7 @@
         "/v3/downstream/documents": {
             "post": {
                 "operationId": "v3-document-post",
+                "description": "Safe to retry. A `document_reference` you already used answers 409 and stores nothing. Without\none, sending the same file with the same details again returns the document already stored.",
                 "summary": "Upload a document to a tradeflow",
                 "tags": [
                     "Documents"
@@ -88,6 +99,14 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/DocumentUpload"
+                            },
+                            "example": {
+                                "tradeflow_reference": "PO4564268",
+                                "document_reference": "INV-4564268",
+                                "document_extension": "pdf",
+                                "document_payload_base64": "JVBERi0xLjQK",
+                                "document_type": "INV",
+                                "document_filename": "Invoice 4564268"
                             }
                         }
                     }
@@ -150,6 +169,16 @@
                                         "container_reference",
                                         "created_at"
                                     ]
+                                },
+                                "example": {
+                                    "id": 123456789,
+                                    "document_reference": "INV-4564268",
+                                    "tradeflow_reference": "PO4564268",
+                                    "document_type": "INV",
+                                    "filename": "Invoice 4564268.pdf",
+                                    "filetype": "pdf",
+                                    "container_reference": null,
+                                    "created_at": "2025-05-05T14:22:07+00:00"
                                 }
                             }
                         }
@@ -218,6 +247,13 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/DocumentUploadUrlRequest"
+                            },
+                            "example": {
+                                "tradeflow_reference": "PO4564268",
+                                "document_reference": "INV-4564268",
+                                "document_extension": "pdf",
+                                "document_type": "INV",
+                                "document_filename": "Invoice 4564268"
                             }
                         }
                     }
@@ -246,6 +282,11 @@
                                         "method",
                                         "expires_at"
                                     ]
+                                },
+                                "example": {
+                                    "upload_url": "https://api.dockflow.com/v3/downstream/documents/uploads?expires=1746455827&signature=abc123",
+                                    "method": "PUT",
+                                    "expires_at": "2025-05-05T14:37:07+00:00"
                                 }
                             }
                         }
@@ -300,7 +341,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "PO4564268"
                     }
                 ],
                 "responses": {
@@ -401,6 +443,27 @@
                                         "tradeflow_reference",
                                         "count"
                                     ]
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "id": 123456789,
+                                            "document_reference": "INV-4564268",
+                                            "name": "2025-05-05t14_22_07_00_00_invoice_4564268_inv_tf_789_123456789_v1.pdf",
+                                            "filetype": "pdf",
+                                            "input_name": "Invoice 4564268",
+                                            "version": 0,
+                                            "document_type": {
+                                                "name": "INV",
+                                                "description": "Commercial invoice"
+                                            },
+                                            "metadata": null,
+                                            "created_at": "2025-05-05T14:22:07+00:00",
+                                            "updated_at": "2025-05-05T14:22:07+00:00"
+                                        }
+                                    ],
+                                    "tradeflow_reference": "PO4564268",
+                                    "count": 1
                                 }
                             }
                         }
@@ -431,7 +494,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "INV-4564268"
                     }
                 ],
                 "responses": {
@@ -475,7 +539,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "INV-4564268"
                     }
                 ],
                 "requestBody": {
@@ -484,6 +549,10 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/DocumentUpdate"
+                            },
+                            "example": {
+                                "document_type": "INV",
+                                "document_filename": "Invoice 4564268"
                             }
                         }
                     }
@@ -588,6 +657,21 @@
                                         "created_at",
                                         "updated_at"
                                     ]
+                                },
+                                "example": {
+                                    "id": 123456789,
+                                    "document_reference": "INV-4564268",
+                                    "name": "2025-05-05t14_22_07_00_00_invoice_4564268_inv_tf_789_123456789_v1.pdf",
+                                    "filetype": "pdf",
+                                    "input_name": "Invoice 4564268",
+                                    "version": 0,
+                                    "document_type": {
+                                        "name": "INV",
+                                        "description": "Commercial invoice"
+                                    },
+                                    "metadata": null,
+                                    "created_at": "2025-05-05T14:22:07+00:00",
+                                    "updated_at": "2025-05-05T14:22:07+00:00"
                                 }
                             }
                         }
@@ -643,7 +727,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "INV-4564268"
                     }
                 ],
                 "responses": {
@@ -677,6 +762,13 @@
                                         "download_url",
                                         "expires_at"
                                     ]
+                                },
+                                "example": {
+                                    "id": 123456789,
+                                    "document_reference": "INV-4564268",
+                                    "filename": "Invoice 4564268.pdf",
+                                    "download_url": "https://storage.example.com/invoice-4564268.pdf?signature=abc123",
+                                    "expires_at": "2025-05-05T14:37:07+00:00"
                                 }
                             }
                         }
@@ -731,7 +823,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "INV-4564268"
                     }
                 ],
                 "responses": {
@@ -779,6 +872,15 @@
                                         "document_type",
                                         "document_payload_base64"
                                     ]
+                                },
+                                "example": {
+                                    "id": 123456789,
+                                    "document_reference": "INV-4564268",
+                                    "filename": "Invoice 4564268.pdf",
+                                    "document_filename": "Invoice 4564268",
+                                    "document_extension": "pdf",
+                                    "document_type": "INV",
+                                    "document_payload_base64": "JVBERi0xLjQK"
                                 }
                             }
                         }
@@ -811,6 +913,7 @@
         "/v3/downstream/tradeflows": {
             "post": {
                 "operationId": "v3Downstream.post",
+                "description": "Safe to retry: a `tradeflow_reference` that already exists is updated, not created again.",
                 "summary": "Upsert tradeflows",
                 "tags": [
                     "Tradeflows"
@@ -831,6 +934,15 @@
                                         }
                                     }
                                 ]
+                            },
+                            "example": {
+                                "tradeflow_reference": "PO4564268",
+                                "container_reference": [
+                                    "CSQU3054383"
+                                ],
+                                "bill_of_lading_reference": "MAEU250000001",
+                                "port_of_loading": "BEANR",
+                                "port_of_discharge": "USLAX"
                             }
                         }
                     }
@@ -873,6 +985,15 @@
                                         "status",
                                         "tradeflows"
                                     ]
+                                },
+                                "example": {
+                                    "status": "queued",
+                                    "tradeflows": [
+                                        {
+                                            "tradeflow_reference": "PO4564268",
+                                            "warnings": []
+                                        }
+                                    ]
                                 }
                             }
                         }
@@ -903,6 +1024,7 @@
         "/v3/downstream/tradeflows/{tradeflow_reference}": {
             "delete": {
                 "operationId": "v3Downstream.delete",
+                "description": "By default the tradeflow is only deactivated: post it again with `active` true to undo that.\nWith `hard=true` it cannot be undone. Repeating a delete is safe.",
                 "summary": "Delete a tradeflow",
                 "tags": [
                     "Tradeflows"
@@ -914,7 +1036,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "PO4564268"
                     },
                     {
                         "name": "confirm",
@@ -997,7 +1120,8 @@
                         "description": "Only tradeflows changed after this ISO 8601 timestamp (exclusive), with an offset. Without since, cursor, tradeflow or container: the last 15 minutes.",
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "2026-09-23T11:45:00+00:00"
                     },
                     {
                         "name": "tradeflow",
@@ -1115,6 +1239,440 @@
                                         "data",
                                         "next_cursor"
                                     ]
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "version": "3.0.0",
+                                            "tradeflow_reference": "PO4564268",
+                                            "bill_of_lading": "MAEU250000001",
+                                            "booking": "250000001",
+                                            "additional_references": {
+                                                "bill_of_lading": [],
+                                                "booking": []
+                                            },
+                                            "data_quality": {
+                                                "freshness_min": 12,
+                                                "anomalies": 0,
+                                                "missed_milestones": 0,
+                                                "has_live_data": true,
+                                                "is_singular_shipment": true
+                                            },
+                                            "metadata": {
+                                                "last_updated": "2026-09-23T12:00:00+00:00",
+                                                "carrier_name": "Maersk",
+                                                "carrier_scac": "MAEU",
+                                                "is_active": true,
+                                                "created_at": "2026-09-12T12:00:00+00:00"
+                                            },
+                                            "custom_properties": [
+                                                {
+                                                    "key": "df_seed_poreference",
+                                                    "name": "PO Reference",
+                                                    "value": "PO-4500012345"
+                                                }
+                                            ],
+                                            "partners": [
+                                                {
+                                                    "name": "Acme Imports",
+                                                    "roles": [
+                                                        "client"
+                                                    ],
+                                                    "reference": "ACME-4471"
+                                                }
+                                            ],
+                                            "locations": [
+                                                {
+                                                    "reference": "BEANR",
+                                                    "name": "BE Antwerpen",
+                                                    "type": "Port",
+                                                    "timezone": "Europe/Brussels",
+                                                    "country": "Belgium",
+                                                    "lat": 51.2663,
+                                                    "lng": 4.37077
+                                                },
+                                                {
+                                                    "reference": "USLAX",
+                                                    "name": "US Los Angeles",
+                                                    "type": "Port",
+                                                    "timezone": "America/Los_Angeles",
+                                                    "country": "United States",
+                                                    "lat": 33.46,
+                                                    "lng": -118.11
+                                                }
+                                            ],
+                                            "containers": [
+                                                {
+                                                    "reference": "CSQU3054383",
+                                                    "iso_type": "45G1",
+                                                    "iso_type_group": "45GP",
+                                                    "length_ft": 40,
+                                                    "is_reefer": false,
+                                                    "free_time": {
+                                                        "demurrage_free_time_expires": null,
+                                                        "detention_free_time_expires": null,
+                                                        "combined_free_time_expires": null,
+                                                        "storage_free_time_expires": null
+                                                    },
+                                                    "arrival_at_pod_event_date": "2026-10-23T12:00:00+00:00",
+                                                    "arrival_at_pod_event_date_extended": {
+                                                        "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "arrival_at_pod_is_actual": false,
+                                                    "latest_actual_milestone": {
+                                                        "code": "AE",
+                                                        "event_date": "2026-09-21T12:00:00+00:00",
+                                                        "event_date_extended": {
+                                                            "event_date_zulu": "2026-09-21T12:00:00+00:00",
+                                                            "event_date_local": "2026-09-21T14:00:00+02:00",
+                                                            "timezone_geo": "Europe/Brussels",
+                                                            "timezone_utc_offset_minutes": 120,
+                                                            "timezone_abbreviation": "CEST"
+                                                        },
+                                                        "location_reference": "BEANR",
+                                                        "is_pol": true,
+                                                        "is_final_pod": false,
+                                                        "is_transshipment": false,
+                                                        "is_prepol": false,
+                                                        "is_postpod": false
+                                                    },
+                                                    "expected_discharge_event_date": "2026-10-24T12:00:00+00:00",
+                                                    "expected_discharge_event_date_extended": {
+                                                        "event_date_zulu": "2026-10-24T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-24T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "import_release_status": null,
+                                                    "goods": {
+                                                        "items": [
+                                                            {
+                                                                "commodity_code": "940360",
+                                                                "commodity_description": "Wooden furniture",
+                                                                "gross_weight_kg": 18400,
+                                                                "package_count": 320,
+                                                                "package_type_code": "CT",
+                                                                "temperature_min_c": null,
+                                                                "temperature_max_c": null
+                                                            }
+                                                        ],
+                                                        "item_count": 1,
+                                                        "commodity_codes": [
+                                                            "940360"
+                                                        ],
+                                                        "commodity_descriptions": [
+                                                            "Wooden furniture"
+                                                        ],
+                                                        "gross_weight_kg_total": 18400,
+                                                        "package_count_total": 320,
+                                                        "tare_kg": 3900,
+                                                        "total_kg": 22300,
+                                                        "consignment": "MAEU250000001",
+                                                        "event_date": "2026-09-22T12:00:00+00:00",
+                                                        "source": "Portbase Cargo Controller"
+                                                    },
+                                                    "involved_parties": {
+                                                        "event_date": "2026-09-22T12:00:00+00:00",
+                                                        "source": "Portbase Cargo Controller",
+                                                        "nominated_inland_operator": null,
+                                                        "cargo_director": {
+                                                            "name": "Acme Imports",
+                                                            "short_name": "ACME",
+                                                            "identifiers": {
+                                                                "eori": null,
+                                                                "ean": null,
+                                                                "coc": null,
+                                                                "scac": null
+                                                            },
+                                                            "event_date": "2026-09-22T12:00:00+00:00",
+                                                            "source": "Portbase Cargo Controller"
+                                                        },
+                                                        "release_to_party": null,
+                                                        "handling_agent": null,
+                                                        "deep_sea_carrier": null
+                                                    },
+                                                    "export_mrn": {
+                                                        "mrn": "26BE000011167829B9",
+                                                        "registered_on": "2026-09-22",
+                                                        "document_status": "ACTIVE",
+                                                        "exit_confirmed": false,
+                                                        "cancelled": false,
+                                                        "event_date": "2026-09-22T12:00:00+00:00",
+                                                        "source": "Port of Antwerp-Bruges e-Balie"
+                                                    },
+                                                    "created_at": "2026-09-12T12:00:00+00:00",
+                                                    "custom_properties": [
+                                                        {
+                                                            "key": "df_seed_poreference",
+                                                            "name": "PO Reference",
+                                                            "value": "PO-4500012345"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "shipment": {
+                                                "port_of_loading": "BEANR",
+                                                "departure_event_date": "2026-09-22T12:00:00+00:00",
+                                                "departure_event_date_extended": {
+                                                    "event_date_zulu": "2026-09-22T12:00:00+00:00",
+                                                    "event_date_local": "2026-09-22T14:00:00+02:00",
+                                                    "timezone_geo": "Europe/Brussels",
+                                                    "timezone_utc_offset_minutes": 120,
+                                                    "timezone_abbreviation": "CEST"
+                                                },
+                                                "departure_is_actual": true,
+                                                "port_of_discharge": "USLAX",
+                                                "arrival_event_date": "2026-10-23T12:00:00+00:00",
+                                                "arrival_event_date_extended": {
+                                                    "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "arrival_is_actual": false,
+                                                "port_of_discharge_terminal": {
+                                                    "reference": "USLAX-APM TERMINALS PIER 400",
+                                                    "name": "APM Terminals Pier 400"
+                                                },
+                                                "vessel_departure_at_pod_event_date": "2026-10-25T12:00:00+00:00",
+                                                "vessel_departure_at_pod_event_date_extended": {
+                                                    "event_date_zulu": "2026-10-25T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-25T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "transshipment_ports": [],
+                                                "incoterms": "FOB",
+                                                "cargo_opening": "2026-09-15T12:00:00+00:00",
+                                                "cutoffs": [
+                                                    {
+                                                        "type": "VCO",
+                                                        "raw_code": "VGM",
+                                                        "raw_name": "VGM cut-off",
+                                                        "cargo_type": "ALL",
+                                                        "carrier": "MAEU",
+                                                        "operating_carrier": "MAEU",
+                                                        "is_cross_published": false,
+                                                        "at": "2026-09-19T12:00:00+00:00"
+                                                    },
+                                                    {
+                                                        "type": "FCO",
+                                                        "raw_code": "CY",
+                                                        "raw_name": "Port cut-off",
+                                                        "cargo_type": "ALL",
+                                                        "carrier": "MAEU",
+                                                        "operating_carrier": "MAEU",
+                                                        "is_cross_published": false,
+                                                        "at": "2026-09-20T12:00:00+00:00"
+                                                    }
+                                                ],
+                                                "current_vessel": {
+                                                    "name": "MAERSK SOPHIE",
+                                                    "imo": "9721234",
+                                                    "mmsi": "219028000",
+                                                    "position": {
+                                                        "lat": 43.12,
+                                                        "lng": 5.93,
+                                                        "timestamp": "2026-09-23T11:00:00+00:00",
+                                                        "source": "ais"
+                                                    }
+                                                },
+                                                "carbon_emissions": null,
+                                                "shipment_legs": [
+                                                    {
+                                                        "sequence_number": 0,
+                                                        "vessel": "MAERSK SOPHIE",
+                                                        "departure": "BEANR",
+                                                        "departure_event_date": "2026-09-22T12:00:00+00:00",
+                                                        "departure_event_date_extended": {
+                                                            "event_date_zulu": "2026-09-22T12:00:00+00:00",
+                                                            "event_date_local": "2026-09-22T14:00:00+02:00",
+                                                            "timezone_geo": "Europe/Brussels",
+                                                            "timezone_utc_offset_minutes": 120,
+                                                            "timezone_abbreviation": "CEST"
+                                                        },
+                                                        "departure_is_actual": true,
+                                                        "departure_location_type": "pol",
+                                                        "arrival": "USLAX",
+                                                        "arrival_event_date": "2026-10-23T12:00:00+00:00",
+                                                        "arrival_event_date_extended": {
+                                                            "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                            "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                            "timezone_geo": "America/Los_Angeles",
+                                                            "timezone_utc_offset_minutes": -420,
+                                                            "timezone_abbreviation": "PDT"
+                                                        },
+                                                        "arrival_is_actual": false,
+                                                        "arrival_location_type": "pod"
+                                                    }
+                                                ]
+                                            },
+                                            "events": [
+                                                {
+                                                    "id": "evt_test_1",
+                                                    "category": "MILESTONE",
+                                                    "code": "GE",
+                                                    "message": "Gate out empty",
+                                                    "event_date": "2026-09-19T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-09-19T12:00:00+00:00",
+                                                        "event_date_local": "2026-09-19T14:00:00+02:00",
+                                                        "timezone_geo": "Europe/Brussels",
+                                                        "timezone_utc_offset_minutes": 120,
+                                                        "timezone_abbreviation": "CEST"
+                                                    },
+                                                    "actual": true,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "BEANR",
+                                                    "is_pol": true,
+                                                    "is_final_pod": false,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_2",
+                                                    "category": "MILESTONE",
+                                                    "code": "GN",
+                                                    "message": "Gate in full",
+                                                    "event_date": "2026-09-20T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-09-20T12:00:00+00:00",
+                                                        "event_date_local": "2026-09-20T14:00:00+02:00",
+                                                        "timezone_geo": "Europe/Brussels",
+                                                        "timezone_utc_offset_minutes": 120,
+                                                        "timezone_abbreviation": "CEST"
+                                                    },
+                                                    "actual": true,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "BEANR",
+                                                    "is_pol": true,
+                                                    "is_final_pod": false,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_3",
+                                                    "category": "MILESTONE",
+                                                    "code": "AE",
+                                                    "message": "Loaded on vessel",
+                                                    "event_date": "2026-09-21T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-09-21T12:00:00+00:00",
+                                                        "event_date_local": "2026-09-21T14:00:00+02:00",
+                                                        "timezone_geo": "Europe/Brussels",
+                                                        "timezone_utc_offset_minutes": 120,
+                                                        "timezone_abbreviation": "CEST"
+                                                    },
+                                                    "actual": true,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "BEANR",
+                                                    "is_pol": true,
+                                                    "is_final_pod": false,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_4",
+                                                    "category": "MILESTONE",
+                                                    "code": "VA",
+                                                    "message": "Vessel arrival",
+                                                    "event_date": "2026-10-23T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "actual": false,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "USLAX",
+                                                    "is_pol": false,
+                                                    "is_final_pod": true,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_5",
+                                                    "category": "MILESTONE",
+                                                    "code": "UV",
+                                                    "message": "Unloaded from vessel",
+                                                    "event_date": "2026-10-24T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-10-24T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-24T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "actual": false,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "USLAX",
+                                                    "is_pol": false,
+                                                    "is_final_pod": true,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_6",
+                                                    "category": "MILESTONE",
+                                                    "code": "GT",
+                                                    "message": "Gate out full",
+                                                    "event_date": "2026-10-25T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-10-25T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-25T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "actual": false,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "USLAX",
+                                                    "is_pol": false,
+                                                    "is_final_pod": true,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                {
+                                                    "id": "evt_test_7",
+                                                    "category": "MILESTONE",
+                                                    "code": "GR",
+                                                    "message": "Empty equipment returned",
+                                                    "event_date": "2026-10-30T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-10-30T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-30T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "actual": false,
+                                                    "container_reference": "CSQU3054383",
+                                                    "location_reference": "USLAX",
+                                                    "is_pol": false,
+                                                    "is_final_pod": true,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "next_cursor": null
                                 }
                             }
                         }
@@ -1431,7 +1989,7 @@
                     },
                     "active": {
                         "type": "boolean",
-                        "description": "Set to false to deactivate the tradeflow."
+                        "description": "false deactivates the tradeflow, true reactivates it. Omitted: a new message can reactivate a deactivated tradeflow whose arrival is still ahead, or that was created in the last two months."
                     },
                     "carrier_name": {
                         "type": "string",
@@ -2811,6 +3369,724 @@
                                 "errors"
                             ]
                         }
+                    }
+                }
+            }
+        }
+    },
+    "webhooks": {
+        "shipmentUpdated": {
+            "post": {
+                "operationId": "shipmentUpdated",
+                "summary": "A shipment changed",
+                "description": "Sent for a v3 destination that receives shipment updates, each time `metadata.last_updated` of a tradeflow moves. `data` holds exactly one whole record, as GET /v3/upstream returns it with the default `fields`. Add the destination in the API Console (API Keys, Webhooks), which also sets the authentication headers or OAuth2 client Dockflow uses. Delivery is at least once and can arrive out of order. Deduplicate and order on `tradeflow_reference`, `shipment.split_shipment_number` and `metadata.last_updated`, and ignore a record older than the one you stored.",
+                "tags": [
+                    "Upstream"
+                ],
+                "security": [],
+                "parameters": [
+                    {
+                        "name": "X-Dockflow-Signature",
+                        "in": "header",
+                        "description": "Only on a destination with a signing secret. `sha256=` followed by the hex HMAC-SHA256 of the raw request body, with your secret as the key.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Dockflow-Timestamp",
+                        "in": "header",
+                        "description": "Sent with the signature: the time of sending in unix seconds. It is not signed.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Dockflow-Test",
+                        "in": "header",
+                        "description": "`true` on a test send from the API Console. Absent on a real delivery.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "true"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "data"
+                                ],
+                                "properties": {
+                                    "data": {
+                                        "type": "array",
+                                        "minItems": 1,
+                                        "maxItems": 1,
+                                        "items": {
+                                            "$ref": "#/components/schemas/UpstreamRecord"
+                                        }
+                                    }
+                                }
+                            },
+                            "example": {
+                                "data": [
+                                    {
+                                        "version": "3.0.0",
+                                        "tradeflow_reference": "PO4564268",
+                                        "bill_of_lading": "MAEU250000001",
+                                        "booking": "250000001",
+                                        "additional_references": {
+                                            "bill_of_lading": [],
+                                            "booking": []
+                                        },
+                                        "data_quality": {
+                                            "freshness_min": 12,
+                                            "anomalies": 0,
+                                            "missed_milestones": 0,
+                                            "has_live_data": true,
+                                            "is_singular_shipment": true
+                                        },
+                                        "metadata": {
+                                            "last_updated": "2026-09-23T12:00:00+00:00",
+                                            "carrier_name": "Maersk",
+                                            "carrier_scac": "MAEU",
+                                            "is_active": true,
+                                            "created_at": "2026-09-12T12:00:00+00:00"
+                                        },
+                                        "custom_properties": [
+                                            {
+                                                "key": "df_seed_poreference",
+                                                "name": "PO Reference",
+                                                "value": "PO-4500012345"
+                                            }
+                                        ],
+                                        "partners": [
+                                            {
+                                                "name": "Acme Imports",
+                                                "roles": [
+                                                    "client"
+                                                ],
+                                                "reference": "ACME-4471"
+                                            }
+                                        ],
+                                        "locations": [
+                                            {
+                                                "reference": "BEANR",
+                                                "name": "BE Antwerpen",
+                                                "type": "Port",
+                                                "timezone": "Europe/Brussels",
+                                                "country": "Belgium",
+                                                "lat": 51.2663,
+                                                "lng": 4.37077
+                                            },
+                                            {
+                                                "reference": "USLAX",
+                                                "name": "US Los Angeles",
+                                                "type": "Port",
+                                                "timezone": "America/Los_Angeles",
+                                                "country": "United States",
+                                                "lat": 33.46,
+                                                "lng": -118.11
+                                            }
+                                        ],
+                                        "containers": [
+                                            {
+                                                "reference": "CSQU3054383",
+                                                "iso_type": "45G1",
+                                                "iso_type_group": "45GP",
+                                                "length_ft": 40,
+                                                "is_reefer": false,
+                                                "free_time": {
+                                                    "demurrage_free_time_expires": null,
+                                                    "detention_free_time_expires": null,
+                                                    "combined_free_time_expires": null,
+                                                    "storage_free_time_expires": null
+                                                },
+                                                "arrival_at_pod_event_date": "2026-10-23T12:00:00+00:00",
+                                                "arrival_at_pod_event_date_extended": {
+                                                    "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "arrival_at_pod_is_actual": false,
+                                                "latest_actual_milestone": {
+                                                    "code": "AE",
+                                                    "event_date": "2026-09-21T12:00:00+00:00",
+                                                    "event_date_extended": {
+                                                        "event_date_zulu": "2026-09-21T12:00:00+00:00",
+                                                        "event_date_local": "2026-09-21T14:00:00+02:00",
+                                                        "timezone_geo": "Europe/Brussels",
+                                                        "timezone_utc_offset_minutes": 120,
+                                                        "timezone_abbreviation": "CEST"
+                                                    },
+                                                    "location_reference": "BEANR",
+                                                    "is_pol": true,
+                                                    "is_final_pod": false,
+                                                    "is_transshipment": false,
+                                                    "is_prepol": false,
+                                                    "is_postpod": false
+                                                },
+                                                "expected_discharge_event_date": "2026-10-24T12:00:00+00:00",
+                                                "expected_discharge_event_date_extended": {
+                                                    "event_date_zulu": "2026-10-24T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-24T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "import_release_status": null,
+                                                "goods": {
+                                                    "items": [
+                                                        {
+                                                            "commodity_code": "940360",
+                                                            "commodity_description": "Wooden furniture",
+                                                            "gross_weight_kg": 18400,
+                                                            "package_count": 320,
+                                                            "package_type_code": "CT",
+                                                            "temperature_min_c": null,
+                                                            "temperature_max_c": null
+                                                        }
+                                                    ],
+                                                    "item_count": 1,
+                                                    "commodity_codes": [
+                                                        "940360"
+                                                    ],
+                                                    "commodity_descriptions": [
+                                                        "Wooden furniture"
+                                                    ],
+                                                    "gross_weight_kg_total": 18400,
+                                                    "package_count_total": 320,
+                                                    "tare_kg": 3900,
+                                                    "total_kg": 22300,
+                                                    "consignment": "MAEU250000001",
+                                                    "event_date": "2026-09-22T12:00:00+00:00",
+                                                    "source": "Portbase Cargo Controller"
+                                                },
+                                                "involved_parties": {
+                                                    "event_date": "2026-09-22T12:00:00+00:00",
+                                                    "source": "Portbase Cargo Controller",
+                                                    "nominated_inland_operator": null,
+                                                    "cargo_director": {
+                                                        "name": "Acme Imports",
+                                                        "short_name": "ACME",
+                                                        "identifiers": {
+                                                            "eori": null,
+                                                            "ean": null,
+                                                            "coc": null,
+                                                            "scac": null
+                                                        },
+                                                        "event_date": "2026-09-22T12:00:00+00:00",
+                                                        "source": "Portbase Cargo Controller"
+                                                    },
+                                                    "release_to_party": null,
+                                                    "handling_agent": null,
+                                                    "deep_sea_carrier": null
+                                                },
+                                                "export_mrn": {
+                                                    "mrn": "26BE000011167829B9",
+                                                    "registered_on": "2026-09-22",
+                                                    "document_status": "ACTIVE",
+                                                    "exit_confirmed": false,
+                                                    "cancelled": false,
+                                                    "event_date": "2026-09-22T12:00:00+00:00",
+                                                    "source": "Port of Antwerp-Bruges e-Balie"
+                                                },
+                                                "created_at": "2026-09-12T12:00:00+00:00",
+                                                "custom_properties": [
+                                                    {
+                                                        "key": "df_seed_poreference",
+                                                        "name": "PO Reference",
+                                                        "value": "PO-4500012345"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "shipment": {
+                                            "port_of_loading": "BEANR",
+                                            "departure_event_date": "2026-09-22T12:00:00+00:00",
+                                            "departure_event_date_extended": {
+                                                "event_date_zulu": "2026-09-22T12:00:00+00:00",
+                                                "event_date_local": "2026-09-22T14:00:00+02:00",
+                                                "timezone_geo": "Europe/Brussels",
+                                                "timezone_utc_offset_minutes": 120,
+                                                "timezone_abbreviation": "CEST"
+                                            },
+                                            "departure_is_actual": true,
+                                            "port_of_discharge": "USLAX",
+                                            "arrival_event_date": "2026-10-23T12:00:00+00:00",
+                                            "arrival_event_date_extended": {
+                                                "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                "timezone_geo": "America/Los_Angeles",
+                                                "timezone_utc_offset_minutes": -420,
+                                                "timezone_abbreviation": "PDT"
+                                            },
+                                            "arrival_is_actual": false,
+                                            "port_of_discharge_terminal": {
+                                                "reference": "USLAX-APM TERMINALS PIER 400",
+                                                "name": "APM Terminals Pier 400"
+                                            },
+                                            "vessel_departure_at_pod_event_date": "2026-10-25T12:00:00+00:00",
+                                            "vessel_departure_at_pod_event_date_extended": {
+                                                "event_date_zulu": "2026-10-25T12:00:00+00:00",
+                                                "event_date_local": "2026-10-25T05:00:00-07:00",
+                                                "timezone_geo": "America/Los_Angeles",
+                                                "timezone_utc_offset_minutes": -420,
+                                                "timezone_abbreviation": "PDT"
+                                            },
+                                            "transshipment_ports": [],
+                                            "incoterms": "FOB",
+                                            "cargo_opening": "2026-09-15T12:00:00+00:00",
+                                            "cutoffs": [
+                                                {
+                                                    "type": "VCO",
+                                                    "raw_code": "VGM",
+                                                    "raw_name": "VGM cut-off",
+                                                    "cargo_type": "ALL",
+                                                    "carrier": "MAEU",
+                                                    "operating_carrier": "MAEU",
+                                                    "is_cross_published": false,
+                                                    "at": "2026-09-19T12:00:00+00:00"
+                                                },
+                                                {
+                                                    "type": "FCO",
+                                                    "raw_code": "CY",
+                                                    "raw_name": "Port cut-off",
+                                                    "cargo_type": "ALL",
+                                                    "carrier": "MAEU",
+                                                    "operating_carrier": "MAEU",
+                                                    "is_cross_published": false,
+                                                    "at": "2026-09-20T12:00:00+00:00"
+                                                }
+                                            ],
+                                            "current_vessel": {
+                                                "name": "MAERSK SOPHIE",
+                                                "imo": "9721234",
+                                                "mmsi": "219028000",
+                                                "position": {
+                                                    "lat": 43.12,
+                                                    "lng": 5.93,
+                                                    "timestamp": "2026-09-23T11:00:00+00:00",
+                                                    "source": "ais"
+                                                }
+                                            },
+                                            "carbon_emissions": null,
+                                            "shipment_legs": [
+                                                {
+                                                    "sequence_number": 0,
+                                                    "vessel": "MAERSK SOPHIE",
+                                                    "departure": "BEANR",
+                                                    "departure_event_date": "2026-09-22T12:00:00+00:00",
+                                                    "departure_event_date_extended": {
+                                                        "event_date_zulu": "2026-09-22T12:00:00+00:00",
+                                                        "event_date_local": "2026-09-22T14:00:00+02:00",
+                                                        "timezone_geo": "Europe/Brussels",
+                                                        "timezone_utc_offset_minutes": 120,
+                                                        "timezone_abbreviation": "CEST"
+                                                    },
+                                                    "departure_is_actual": true,
+                                                    "departure_location_type": "pol",
+                                                    "arrival": "USLAX",
+                                                    "arrival_event_date": "2026-10-23T12:00:00+00:00",
+                                                    "arrival_event_date_extended": {
+                                                        "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                        "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                        "timezone_geo": "America/Los_Angeles",
+                                                        "timezone_utc_offset_minutes": -420,
+                                                        "timezone_abbreviation": "PDT"
+                                                    },
+                                                    "arrival_is_actual": false,
+                                                    "arrival_location_type": "pod"
+                                                }
+                                            ]
+                                        },
+                                        "events": [
+                                            {
+                                                "id": "evt_test_1",
+                                                "category": "MILESTONE",
+                                                "code": "GE",
+                                                "message": "Gate out empty",
+                                                "event_date": "2026-09-19T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-09-19T12:00:00+00:00",
+                                                    "event_date_local": "2026-09-19T14:00:00+02:00",
+                                                    "timezone_geo": "Europe/Brussels",
+                                                    "timezone_utc_offset_minutes": 120,
+                                                    "timezone_abbreviation": "CEST"
+                                                },
+                                                "actual": true,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "BEANR",
+                                                "is_pol": true,
+                                                "is_final_pod": false,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_2",
+                                                "category": "MILESTONE",
+                                                "code": "GN",
+                                                "message": "Gate in full",
+                                                "event_date": "2026-09-20T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-09-20T12:00:00+00:00",
+                                                    "event_date_local": "2026-09-20T14:00:00+02:00",
+                                                    "timezone_geo": "Europe/Brussels",
+                                                    "timezone_utc_offset_minutes": 120,
+                                                    "timezone_abbreviation": "CEST"
+                                                },
+                                                "actual": true,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "BEANR",
+                                                "is_pol": true,
+                                                "is_final_pod": false,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_3",
+                                                "category": "MILESTONE",
+                                                "code": "AE",
+                                                "message": "Loaded on vessel",
+                                                "event_date": "2026-09-21T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-09-21T12:00:00+00:00",
+                                                    "event_date_local": "2026-09-21T14:00:00+02:00",
+                                                    "timezone_geo": "Europe/Brussels",
+                                                    "timezone_utc_offset_minutes": 120,
+                                                    "timezone_abbreviation": "CEST"
+                                                },
+                                                "actual": true,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "BEANR",
+                                                "is_pol": true,
+                                                "is_final_pod": false,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_4",
+                                                "category": "MILESTONE",
+                                                "code": "VA",
+                                                "message": "Vessel arrival",
+                                                "event_date": "2026-10-23T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-10-23T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-23T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "actual": false,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "USLAX",
+                                                "is_pol": false,
+                                                "is_final_pod": true,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_5",
+                                                "category": "MILESTONE",
+                                                "code": "UV",
+                                                "message": "Unloaded from vessel",
+                                                "event_date": "2026-10-24T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-10-24T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-24T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "actual": false,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "USLAX",
+                                                "is_pol": false,
+                                                "is_final_pod": true,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_6",
+                                                "category": "MILESTONE",
+                                                "code": "GT",
+                                                "message": "Gate out full",
+                                                "event_date": "2026-10-25T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-10-25T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-25T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "actual": false,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "USLAX",
+                                                "is_pol": false,
+                                                "is_final_pod": true,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            },
+                                            {
+                                                "id": "evt_test_7",
+                                                "category": "MILESTONE",
+                                                "code": "GR",
+                                                "message": "Empty equipment returned",
+                                                "event_date": "2026-10-30T12:00:00+00:00",
+                                                "event_date_extended": {
+                                                    "event_date_zulu": "2026-10-30T12:00:00+00:00",
+                                                    "event_date_local": "2026-10-30T05:00:00-07:00",
+                                                    "timezone_geo": "America/Los_Angeles",
+                                                    "timezone_utc_offset_minutes": -420,
+                                                    "timezone_abbreviation": "PDT"
+                                                },
+                                                "actual": false,
+                                                "container_reference": "CSQU3054383",
+                                                "location_reference": "USLAX",
+                                                "is_pol": false,
+                                                "is_final_pod": true,
+                                                "is_transshipment": false,
+                                                "is_prepol": false,
+                                                "is_postpod": false
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "2XX": {
+                        "description": "Delivered."
+                    },
+                    "4XX": {
+                        "description": "Refused. Not retried."
+                    },
+                    "5XX": {
+                        "description": "Retried with back-off, up to 5 attempts in total. A timeout (30 seconds) or a connection error is retried the same way."
+                    }
+                }
+            }
+        },
+        "documentsAdded": {
+            "post": {
+                "operationId": "documentsAdded",
+                "summary": "A document was added to a tradeflow",
+                "description": "Sent for a destination that receives documents, when a document is added to one of your tradeflows. `data` lists every document on the tradeflow, newest first, not only the new one. Renaming, retyping or deleting a document sends nothing. Add the destination in the API Console (API Keys, Webhooks), which also sets the authentication headers or OAuth2 client Dockflow uses. Delivery is at least once and can arrive out of order. Store documents by `id`, so a repeated request adds nothing.",
+                "tags": [
+                    "Documents"
+                ],
+                "security": [],
+                "parameters": [
+                    {
+                        "name": "X-Dockflow-Signature",
+                        "in": "header",
+                        "description": "Only on a destination with a signing secret. `sha256=` followed by the hex HMAC-SHA256 of the raw request body, with your secret as the key.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Dockflow-Timestamp",
+                        "in": "header",
+                        "description": "Sent with the signature: the time of sending in unix seconds. It is not signed.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Dockflow-Test",
+                        "in": "header",
+                        "description": "`true` on a test send from the API Console. Absent on a real delivery.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "true"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "event_type",
+                                    "tradeflow_reference",
+                                    "count",
+                                    "data"
+                                ],
+                                "properties": {
+                                    "event_type": {
+                                        "type": "string",
+                                        "const": "documents"
+                                    },
+                                    "tradeflow_reference": {
+                                        "type": "string"
+                                    },
+                                    "count": {
+                                        "type": "integer",
+                                        "description": "Number of documents in `data`."
+                                    },
+                                    "data": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "required": [
+                                                "id",
+                                                "document_reference",
+                                                "name",
+                                                "filetype",
+                                                "input_name",
+                                                "version",
+                                                "document_type",
+                                                "metadata",
+                                                "created_at",
+                                                "updated_at",
+                                                "container_reference",
+                                                "download_url",
+                                                "download_url_expires_at"
+                                            ],
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "document_reference": {
+                                                    "type": "string",
+                                                    "description": "Your own reference for the document, or its id until you set one."
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "filetype": {
+                                                    "type": "string"
+                                                },
+                                                "input_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "version": {
+                                                    "type": "integer"
+                                                },
+                                                "document_type": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "description": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "description"
+                                                    ]
+                                                },
+                                                "metadata": {
+                                                    "type": [
+                                                        "object",
+                                                        "array",
+                                                        "null"
+                                                    ],
+                                                    "items": {}
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "updated_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "container_reference": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "The container the document is attached to. Null when it belongs to the whole tradeflow."
+                                                },
+                                                "download_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "A signed link to the file that needs no API key. Null when the file is no longer stored."
+                                                },
+                                                "download_url_expires_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "About 15 minutes after the request was sent. After that, use GET /v3/downstream/documents/{reference}/download-url."
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "example": {
+                                "event_type": "documents",
+                                "tradeflow_reference": "PO4564268",
+                                "count": 1,
+                                "data": [
+                                    {
+                                        "id": 123456789,
+                                        "document_reference": "INV-4564268",
+                                        "name": "2025-05-05t14_22_07_00_00_invoice_4564268_inv_tf_789_123456789_v1.pdf",
+                                        "filetype": "pdf",
+                                        "input_name": "Invoice 4564268",
+                                        "version": 0,
+                                        "document_type": {
+                                            "name": "INV",
+                                            "description": "Commercial invoice"
+                                        },
+                                        "metadata": null,
+                                        "created_at": "2025-05-05T14:22:07+00:00",
+                                        "updated_at": "2025-05-05T14:22:07+00:00",
+                                        "container_reference": "CSQU3054383",
+                                        "download_url": "https://storage.example.com/invoice-4564268.pdf?signature=abc123",
+                                        "download_url_expires_at": "2025-05-05T14:37:07+00:00"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "2XX": {
+                        "description": "Delivered."
+                    },
+                    "4XX": {
+                        "description": "Refused. Not retried."
+                    },
+                    "5XX": {
+                        "description": "Retried with back-off, up to 5 attempts in total. A timeout (30 seconds) or a connection error is retried the same way."
                     }
                 }
             }
