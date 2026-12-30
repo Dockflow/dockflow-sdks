@@ -2034,7 +2034,7 @@
                                 },
                                 "lead_contact": {
                                     "type": "string",
-                                    "description": "Email or full name of an existing user at the partner."
+                                    "description": "Email, full name or saved initials of an existing user at the partner."
                                 }
                             },
                             "required": [
@@ -2052,7 +2052,7 @@
                     },
                     "lead_contact": {
                         "type": "string",
-                        "description": "Email or full name of an existing user in your organisation. Ignored when no user matches."
+                        "description": "Email, full name or saved initials of an existing user in your organisation. Ignored when no user matches."
                     },
                     "port_of_loading": {
                         "type": "string",
