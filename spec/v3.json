@@ -2035,6 +2035,13 @@
                                 "lead_contact": {
                                     "type": "string",
                                     "description": "Email, full name or saved initials of an existing user at the partner."
+                                },
+                                "lead_contacts": {
+                                    "type": "array",
+                                    "description": "Several people at the partner, each as in `lead_contact`. Can be sent together with `lead_contact`, which then counts as the first.",
+                                    "items": {
+                                        "type": "string"
+                                    }
                                 }
                             },
                             "required": [
@@ -2053,6 +2060,19 @@
                     "lead_contact": {
                         "type": "string",
                         "description": "Email, full name or saved initials of an existing user in your organisation. Ignored when no user matches."
+                    },
+                    "lead_contacts": {
+                        "type": "array",
+                        "description": "Several people in your organisation, each as in `lead_contact`. Can be sent together with `lead_contact`, which then counts as the first. The list replaces the people an earlier message or upload named; people added in the app stay. An empty list removes whoever was named before.",
+                        "examples": [
+                            [
+                                "sophie@company.com",
+                                "SDU"
+                            ]
+                        ],
+                        "items": {
+                            "type": "string"
+                        }
                     },
                     "port_of_loading": {
                         "type": "string",
