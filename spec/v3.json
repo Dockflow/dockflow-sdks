@@ -2921,6 +2921,65 @@
                     "shipment": {
                         "type": "object",
                         "properties": {
+                            "cutoffs": {
+                                "type": "array",
+                                "description": "Cut-offs and openings that carriers published for the port of loading, earliest first; empty when none are known.",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "description": "DCSA cut-off code where one exists, e.g. FCO (yard), VCO (VGM), DCO (documentation)."
+                                        },
+                                        "raw_code": {
+                                            "type": "string",
+                                            "description": "The code as the carrier published it."
+                                        },
+                                        "raw_name": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "The name as the carrier published it."
+                                        },
+                                        "cargo_type": {
+                                            "type": "string",
+                                            "description": "ALL when the carrier does not distinguish cargo types."
+                                        },
+                                        "carrier": {
+                                            "type": "string",
+                                            "description": "SCAC of the carrier that published this date. With is_cross_published true, this is not the booking carrier."
+                                        },
+                                        "operating_carrier": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "SCAC of the vessel operator."
+                                        },
+                                        "voyage_number": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "terminal": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "is_cross_published": {
+                                            "type": "boolean",
+                                            "description": "true: the date was published by another carrier on the same ship (see carrier), because the booking carrier published no date of this type or is not known. It can differ from the booking carrier's own closing, in both directions. false: the booking carrier published the date."
+                                        },
+                                        "at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        }
+                                    }
+                                }
+                            },
                             "port_of_discharge_terminal": {
                                 "type": [
                                     "object",
